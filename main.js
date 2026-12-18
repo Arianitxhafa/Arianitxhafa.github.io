@@ -413,6 +413,18 @@
     addEventListener('resize', () => placePill(current()));
     document.fonts?.ready.then(() => placePill(current()));
     placePill(current());
+
+    /* Links such as the hero's award chip open their tab before scrolling to the card */
+    document.querySelectorAll('[data-open-tab]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const tab = document.getElementById(link.dataset.openTab);
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!tab || !target) return;
+        e.preventDefault();
+        select(tab, false);
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }));
+      });
+    });
   }
 
   /* ── Dialogs: project details and full-size certificates ── */

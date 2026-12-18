@@ -103,6 +103,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .chip__dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } }
+.hero__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip--award { color: #fcd34d; border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.07); text-decoration: none; transition: border-color 0.2s, transform 0.25s var(--ease), background 0.2s; }
+.chip--award:hover { border-color: rgba(251, 191, 36, 0.7); background: rgba(251, 191, 36, 0.12); transform: translateY(-2px); }
 
 /* ── Navigation: a floating glass pill ── */
 .nav {
@@ -297,6 +300,37 @@ button.project__shot--phones { display: flex; }
 .pill { padding: 4px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-2); background: rgba(143, 182, 255, 0.1); border: 1px solid rgba(143, 182, 255, 0.25); }
 .pill--done { color: #34d399; background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.25); }
 .pill--event { color: #c4b5fd; background: rgba(139, 92, 246, 0.12); border-color: rgba(139, 92, 246, 0.3); }
+.pill--gold { color: #fcd34d; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+
+/* Featured award: spans both columns, a gold badge on the left and the story on the right */
+.award { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); border-color: rgba(251, 191, 36, 0.28); }
+.award:hover { border-color: rgba(251, 191, 36, 0.5); }
+.award__photo {
+  position: relative; display: block; min-height: 100%; padding: 0; border: 0; border-right: 1px solid var(--line); overflow: hidden;
+  background: #081022; cursor: zoom-in; font: inherit; color: inherit;
+}
+.award__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform 0.7s var(--ease); }
+.award:hover .award__photo img { transform: scale(1.04); }
+.award__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(5, 8, 20, 0.88)); pointer-events: none; }
+.award__label { position: absolute; left: 18px; bottom: 16px; z-index: 1; display: flex; align-items: center; gap: 10px; text-align: left; }
+.award__cup { color: #fbbf24; filter: drop-shadow(0 4px 14px rgba(251, 191, 36, 0.55)); }
+.award__place {
+  font: 800 2.2rem/1 var(--sans); letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #fff3c4, #fbbf24 55%, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.award__track { color: #fcd34d; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.award__body > p { color: var(--muted); font-size: 0.95rem; }
+.award__body b { color: var(--fg); }
+.award__facts { display: grid; gap: 8px; margin: 4px 0 2px; padding: 0; list-style: none; color: var(--muted); font-size: 0.92rem; }
+.award__facts li { position: relative; padding-left: 18px; }
+.award__facts li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.6); }
+.award__team { font-size: 0.88rem !important; color: var(--dim) !important; }
+.award .project__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+@media (max-width: 760px) {
+  .award { grid-template-columns: minmax(0, 1fr); }
+  .award__photo { min-height: 0; aspect-ratio: 3 / 2; border-right: 0; border-bottom: 1px solid var(--line); }
+  .award__place { font-size: 1.9rem; }
+}
 
 /* Tech stack */
 .techs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
