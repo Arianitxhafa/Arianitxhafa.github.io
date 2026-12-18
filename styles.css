@@ -252,6 +252,7 @@ main { position: relative; }
   background: radial-gradient(circle at 30% 25%, #5b93ff, #1d3f9e 70%); box-shadow: 0 0 0 3px rgba(94, 155, 255, 0.18), 0 10px 26px -10px rgba(59, 123, 255, 0.8);
 }
 .school__logo--ring { border-radius: 50%; box-shadow: 0 0 0 2px rgba(214, 183, 130, 0.45), 0 10px 24px -12px rgba(214, 183, 130, 0.6); }
+.school__logo--burimi { box-shadow: 0 0 0 2px rgba(227, 61, 61, 0.45), 0 10px 24px -12px rgba(227, 61, 61, 0.6); }
 .school__text { display: grid; gap: 4px; min-width: 0; }
 .school__text h4 { font-size: 1.22rem; line-height: 1.25; }
 .school__text p { color: var(--muted); font-size: 0.98rem; }
