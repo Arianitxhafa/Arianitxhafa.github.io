@@ -75,7 +75,7 @@
 
     <section>
       <h2><i></i>Profile</h2>
-      <p class="summary">Final-year Computer Science &amp; Engineering student who builds full-stack web and mobile applications end to end — from database schema and API to the interface. Shipped <b>Faturo</b> (multi-tenant invoicing SaaS), <b>Rentigo</b> (car rental platform) and <b>CareerPilot</b> (job-application tracker), and am lead developer of <b>TrimTime</b>, a React Native booking app. Looking for an internship or junior developer role where I can learn fast and ship real products.</p>
+      <p class="summary">Final-year Computer Science &amp; Engineering student who builds full-stack web and mobile applications end to end — from database schema and API to the interface. Shipped <b>Faturo</b> (multi-tenant invoicing SaaS), <b>Rentigo</b> (car rental platform) and <b>CareerPilot</b> (job-application tracker), and built <b>TrimTime</b> solo — the booking app of a real barbershop. 1st place at <b>EDTH Prishtina 2026</b> (Cyber Defense). Looking for an internship or junior developer role.</p>
     </section>
 
     <section>
@@ -88,8 +88,8 @@
         </div>
         <p class="stack">Next.js 16 · React 19 · TypeScript · PostgreSQL (Neon) · Drizzle ORM · Auth.js · Zod · Tailwind CSS · Vercel</p>
         <ul class="bullets">
-          <li>Teams with single-use hashed invite links, Owner/Admin/Member roles enforced on the server, an activity log and login rate limiting; tenant isolation covered by end-to-end tests.</li>
-          <li>Subscription billing (Free/Pro limits, checkout, renewals, cancellations) behind a provider interface; public invoice links with view tracking; PDF and formula-safe CSV export.</li>
+          <li>Teams with hashed invite links, server-side roles and an activity log; tenant isolation tested end to end.</li>
+          <li>Subscription billing behind a provider interface; public invoice links with view tracking; PDF and CSV export.</li>
           <li>VAT and totals in integer cents, recomputed on the server; one-click demo seeded in one atomic batch.</li>
         </ul>
       </div>
@@ -108,14 +108,14 @@
 
       <div class="item">
         <div class="item__head">
-          <h3>TrimTime <span>— Barbershop booking mobile app · Lead developer, team of 2 · In development</span></h3>
+          <h3>TrimTime <span>— Booking app for Studio Burimi, a barbershop in Mitrovica · Solo · In development</span></h3>
           <span class="meta"><a href="https://github.com/Arianitxhafa/TrimTime">GitHub</a></span>
         </div>
-        <p class="stack">React Native · Expo · TypeScript · Supabase · PostgreSQL</p>
+        <p class="stack">React Native · Expo · TypeScript · Supabase (Postgres, Edge Functions) · Gemini API</p>
         <ul class="bullets">
-          <li>Developed the large majority of a two-sided app: clients discover nearby shops and book in seconds; owners manage calendar, staff, clients (CRM) and analytics.</li>
-          <li>Real-time bookings with server-side pricing, database-level protection against double bookings and Row Level Security; 379 barbershops imported from OpenStreetMap.</li>
-          <li>Native features: maps, push reminders, camera portfolio, QR check-in and Face ID / fingerprint app lock.</li>
+          <li>Built alone for a real shop: booking by barber, reminders, in-app shop; staff calendar, CRM and analytics.</li>
+          <li>Server-side pricing, double bookings blocked in the database, Row Level Security, offline cache.</li>
+          <li>AI via an Edge Function: booking in plain words, selfie style adviser, staff briefing, review replies.</li>
         </ul>
       </div>
 
@@ -130,6 +130,17 @@
           <li>CV tools: in-browser PDF import, a unit-tested matcher that ranks every job, and cover-letter templates.</li>
           <li>Kanban, calendar with .ics export and CSV export; Row Level Security isolates each user's data.</li>
         </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><i></i>Awards</h2>
+      <div class="item">
+        <div class="item__head">
+          <h3>1st place, Cyber Defense track <span>— European Defense Tech Hackathon, Prishtina · team SAGE Rangers</span></h3>
+          <span class="meta">Nov 2026</span>
+        </div>
+        <p>SAGE, offline AI threat detection (97% detected, €2,000 prize); I built the Windows detection layer and API.</p>
       </div>
     </section>
 
