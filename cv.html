@@ -9,198 +9,214 @@
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --ink: #121214; --muted: #5d5b63; --line: #e4e0d9; --accent: #e8470f; }
-    @page { size: A4; margin: 0; }
+    :root { --name: #17365d; --head: #1f4e79; --rule: #9fbad0; --role: #4b5d70; --date: #5b6570; --sub: #666; --text: #222; --link: #2f5597; }
+    @page {
+      size: letter;
+      margin: 34pt 32pt 46pt 36pt;
+      @bottom-center { content: "Arianit Xhafa"; font-family: "Noto Serif", Georgia, serif; font-size: 8pt; color: #000; }
+    }
     * { box-sizing: border-box; }
-    html { background: #e9e6e0; }
-    body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--ink); font-size: 9.9pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .page { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 14mm 15mm 12mm; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.12); }
-    @media print { html { background: #fff; } .page { margin: 0; box-shadow: none; padding: 10mm 15mm 5mm; } section { margin-top: 10px; } .item { margin-bottom: 6px; } body { font-size: 9.5pt; line-height: 1.38; } }
-    @media (max-width: 820px) { .page { width: auto; min-height: 0; margin: 0; padding: 24px 16px; box-shadow: none; } }
-    a { color: inherit; text-decoration: none; }
+    html { background: #e9e9e9; }
+    body { margin: 0; font-family: "Noto Serif", Georgia, serif; color: var(--text); font-size: 8.5pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 8.5in; margin: 24px auto; padding: 34pt 32pt 46pt 36pt; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.15); }
+    @media print { html { background: #fff; } .page { width: auto; margin: 0; padding: 0; box-shadow: none; } }
+    @media (max-width: 860px) { .page { width: auto; margin: 0; padding: 20px 14px; box-shadow: none; } }
     h1, h2, h3, p, ul { margin: 0; }
-    ul { padding: 0; list-style: none; }
+    a { color: inherit; }
 
-    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-    h1 { font-family: "Bricolage Grotesque", sans-serif; font-size: 27pt; line-height: 0.95; letter-spacing: -0.035em; font-weight: 800; }
-    .role { margin-top: 5px; font-size: 11pt; font-weight: 600; color: var(--accent); }
-    .contact { text-align: right; font-size: 8.8pt; color: var(--muted); line-height: 1.55; }
-    .contact b { color: var(--ink); font-weight: 500; }
+    /* header: name, role, contact on the left, photo on the right */
+    header { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 22pt 0 18pt; }
+    h1 { margin-top: 6pt; font-size: 20pt; line-height: 1.3; color: var(--name); letter-spacing: 0.01em; }
+    .role { margin-top: 1pt; font-size: 9pt; font-weight: 700; color: var(--role); line-height: 1.35; max-width: 380pt; }
+    .contact { margin-top: 3pt; color: #444; }
+    .links { font-size: 9pt; }
+    .links a { color: var(--link); text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
+    .sep { color: #777; padding: 0 4pt; }
+    .label { color: #444; font-size: 8.5pt; }
+    .photo { width: 96pt; height: 96pt; object-fit: cover; flex: none; }
 
-    section { margin-top: 14px; }
-    h2 { display: flex; align-items: center; gap: 8px; font-family: "Bricolage Grotesque", sans-serif; font-size: 10pt; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    h2 i { width: 7px; height: 7px; border-radius: 2px; background: var(--accent); display: inline-block; }
+    section { margin-top: 7pt; }
+    h2 { margin: 0 0 4pt 6pt; padding-bottom: 1pt; font-size: 11pt; color: var(--head); text-transform: uppercase; border-bottom: 1pt solid var(--rule); }
+    .prose { margin-left: 6pt; }
 
-    .summary { color: #2b2a2f; }
-    .item { margin-bottom: 9px; break-inside: avoid; }
-    .item:last-child { margin-bottom: 0; }
-    .item__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    h3 { font-size: 10.2pt; font-weight: 600; }
-    h3 span { font-weight: 400; color: var(--muted); }
-    .meta { font-size: 8.6pt; color: var(--muted); white-space: nowrap; }
-    .meta a { color: var(--accent); font-weight: 500; }
-    .stack { font-size: 8.6pt; color: var(--muted); margin: 1px 0 3px; }
-    .bullets li { position: relative; padding-left: 12px; margin-top: 1.5px; }
-    .bullets li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    /* date column + content column */
+    .entry { display: grid; grid-template-columns: 85pt 1fr; margin-bottom: 3pt; break-inside: avoid; }
+    .when { font-weight: 700; color: var(--date); line-height: 1.4; }
+    h3 { font-size: 9.5pt; color: #111; line-height: 1.4; }
+    .sub { color: var(--sub); }
+    .sub a { color: var(--link); }
+    ul { padding-left: 5pt; list-style: none; }
+    li { position: relative; padding-left: 10pt; }
+    li::before { content: "•"; position: absolute; left: 0; color: #000; }
 
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
-    .small { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 26px; }
-    .small li { margin-bottom: 2px; }
-    .row span:last-child { white-space: nowrap; }
-    .skills { display: grid; grid-template-columns: 112px 1fr; gap: 3px 10px; }
-    .skills dt { font-weight: 600; }
-    .skills dd { margin: 0; color: #2b2a2f; }
-    dl { margin: 0; }
-    .row { display: flex; justify-content: space-between; gap: 10px; }
-    .row span:last-child { color: var(--muted); }
-    /* print spacing, after the base rules so it wins */
-    @media print { section { margin-top: 10px; } .item { margin-bottom: 6px; } }
+    .kv { margin-left: 6pt; font-size: 8pt; line-height: 1.3; color: #333; }
+    .kv p { margin-bottom: 0.5pt; }
+    .kv b { color: var(--text); }
+    .after { margin: 2pt 0 0 6pt; color: #444; }
+    .after b { color: var(--text); }
+    .after b.blue { color: var(--head); }
   </style>
 </head>
 <body>
   <main class="page">
     <header>
       <div>
-        <h1>Arianit Xhafa</h1>
-        <p class="role">Software Developer — Web &amp; Mobile</p>
+        <h1>ARIANIT XHAFA</h1>
+        <p class="role">Final-Year Computer Science &amp; Engineering Student | Full-Stack Web &amp; Mobile Development | 2&times; 1st Place, 2026 Hackathons</p>
+        <p class="contact">Mitrovica, Kosovo<span class="sep">|</span>arianitxhafa95@gmail.com<span class="sep">|</span>+383 48 169 820</p>
+        <p class="links"><a href="https://www.linkedin.com/in/arianit-xhafa-910228408">linkedin.com/in/arianit-xhafa-910228408</a><span class="sep">|</span><a href="https://github.com/Arianitxhafa">github.com/Arianitxhafa</a></p>
+        <p class="links"><span class="label">Portfolio:</span> <a href="https://arianitxhafa.vercel.app">arianitxhafa.vercel.app</a></p>
       </div>
-      <div class="contact">
-        <div>Mitrovica, Kosovo · <b>+383 48 169 820</b></div>
-        <div><a href="mailto:arianitxhafa95@gmail.com"><b>arianitxhafa95@gmail.com</b></a></div>
-        <div><a href="https://arianitxhafa.vercel.app">arianitxhafa.vercel.app</a> · <a href="https://github.com/Arianitxhafa">github.com/Arianitxhafa</a></div>
-        <div><a href="https://www.linkedin.com/in/arianit-xhafa-910228408">linkedin.com/in/arianit-xhafa-910228408</a></div>
-      </div>
+      <img class="photo" src="assets/cv-photo.jpg" alt="Arianit Xhafa" />
     </header>
 
     <section>
-      <h2><i></i>Profile</h2>
-      <p class="summary">Final-year Computer Science &amp; Engineering student who builds full-stack web and mobile applications end to end — from database schema and API to the interface. Shipped <b>Faturo</b> (multi-tenant invoicing SaaS), <b>Rentigo</b> (car rental platform) and <b>CareerPilot</b> (job-application tracker), and built <b>TrimTime</b> solo — the booking app of a real barbershop. Two 1st places in 2026: <b>EDTH Prishtina</b> and <b>BlockJump OIC</b>. Looking for an internship or junior developer role.</p>
+      <h2>Profile</h2>
+      <p class="prose">Final-year Computer Science &amp; Engineering student who builds full-stack web and mobile applications end to end, from the database schema and API to the interface. Experienced with Next.js, React, React Native, Node.js, TypeScript and PostgreSQL/Supabase, with attention to security (Row Level Security, server-side validation, sessions) and tested business logic. Has shipped a multi-tenant invoicing SaaS, a car rental platform and a job-search tracker, and is building the booking app of a real barbershop solo. Won two 1st places in 2026: the Cyber Defense track at EDTH Prishtina and the Compellio challenge at BlockJump OIC.</p>
     </section>
 
     <section>
-      <h2><i></i>Projects</h2>
-
-      <div class="item">
-        <div class="item__head">
-          <h3>Faturo <span>— Multi-tenant invoicing SaaS for freelancers &amp; small businesses</span></h3>
-          <span class="meta"><a href="https://faturo-two.vercel.app">Live demo</a> · <a href="https://github.com/Arianitxhafa/faturo">GitHub</a></span>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="when">2024 - 2027<br />(expected)</div>
+        <div>
+          <h3>BSc in Computer Science &amp; Engineering</h3>
+          <p class="sub">University of Mitrovica "Isa Boletini", Faculty of Mechanical &amp; Computer Engineering, Mitrovica, Kosovo</p>
+          <ul>
+            <li>Final-year student; coursework includes Algorithms &amp; Data Structures, Object-Oriented Programming, Database Systems and Web Technologies.</li>
+            <li>Focused on full-stack web and mobile development, applied in team hackathons on blockchain and cyber defense.</li>
+          </ul>
         </div>
-        <p class="stack">Next.js 16 · React 19 · TypeScript · PostgreSQL (Neon) · Drizzle ORM · Auth.js · Zod · Tailwind CSS · Vercel</p>
-        <ul class="bullets">
-          <li>Teams with hashed invite links, server-side roles and an activity log; tenant isolation tested end to end.</li>
-          <li>Subscription billing behind a provider interface; public invoice links with view tracking; PDF and CSV export.</li>
-          <li>VAT and totals in integer cents, recomputed on the server; one-click demo seeded in one atomic batch.</li>
-        </ul>
       </div>
-
-      <div class="item">
-        <div class="item__head">
-          <h3>Rentigo <span>— Full-stack car rental platform</span></h3>
-          <span class="meta"><a href="https://rentigo-rose.vercel.app">Live demo</a> · <a href="https://github.com/Arianitxhafa/Rentigo">GitHub</a></span>
-        </div>
-        <p class="stack">Node.js · PostgreSQL (Neon) · JavaScript · HTML/CSS · REST API · Vercel</p>
-        <ul class="bullets">
-          <li>JSON API on Node's HTTP module: bookings, inquiries, admin dashboard; scrypt hashing and HttpOnly sessions.</li>
-          <li>Migrated from SQLite on Render to serverless Postgres on Vercel: database-backed sessions and atomic bookings.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="item__head">
-          <h3>TrimTime <span>— Booking app for Studio Burimi, a barbershop in Mitrovica · Solo · In development</span></h3>
-          <span class="meta"><a href="https://github.com/Arianitxhafa/TrimTime">GitHub</a></span>
-        </div>
-        <p class="stack">React Native · Expo · TypeScript · Supabase (Postgres, Edge Functions) · Gemini API</p>
-        <ul class="bullets">
-          <li>Built alone for a real shop: booking by barber, reminders, in-app shop; staff calendar, CRM and analytics.</li>
-          <li>Server-side pricing, double bookings blocked in the database, Row Level Security, offline cache.</li>
-          <li>AI via an Edge Function: booking in plain words, selfie style adviser, staff briefing, review replies.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="item__head">
-          <h3>CareerPilot <span>— Job-search tracker with CV matching, job import and an installable app</span></h3>
-          <span class="meta"><a href="https://career-pilot-weld-six.vercel.app">Live demo</a> · <a href="https://github.com/Arianitxhafa/career-pilot">GitHub</a></span>
-        </div>
-        <p class="stack">Next.js 16 · React 19 · TypeScript · Supabase · Tailwind CSS · PWA · Node test runner · Vercel</p>
-        <ul class="bullets">
-          <li>Job import from a link: reads JobPosting data and the Greenhouse API through an SSRF-guarded server fetch.</li>
-          <li>CV tools: in-browser PDF import, a unit-tested matcher that ranks every job, and cover-letter templates.</li>
-          <li>Kanban, calendar with .ics export and CSV export; Row Level Security isolates each user's data.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2><i></i>Awards</h2>
-      <div class="item">
-        <div class="item__head">
-          <h3>1st place, Compellio challenge <span>— BlockJump Open Innovation Challenges, Kosovo · team of 4</span></h3>
-          <span class="meta">Dec 2026</span>
-        </div>
-        <p>Diplomark, diplomas checked on the blockchain with one QR scan (live); my idea; I built the Registry client, auth and API.</p>
-      </div>
-      <div class="item">
-        <div class="item__head">
-          <h3>1st place, Cyber Defense track <span>— European Defense Tech Hackathon, Prishtina · team SAGE Rangers</span></h3>
-          <span class="meta">Nov 2026</span>
-        </div>
-        <p>SAGE, offline AI threat detection (97% detected, €2,000 prize); I built the Windows detection layer and API.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2><i></i>Education</h2>
-      <div class="item">
-        <div class="item__head">
-          <h3>BSc Computer Science and Engineering</h3>
-          <span class="meta">2024 – 2027 (expected)</span>
-        </div>
-        <p>University of Mitrovica "Isa Boletini" — Faculty of Mechanical &amp; Computer Engineering · Year 3</p>
-        <p class="stack">Relevant coursework: Algorithms &amp; Data Structures, Object-Oriented Programming, Database Systems, Web Technologies</p>
-        <p class="stack"><b>Events:</b> JunctionX Regional Hackathon, ITP Prizren (May 2026) · IMSC 2026 student conference, UMIB (May 2026)</p>
-      </div>
-      <div class="item">
-        <div class="item__head">
-          <h3>High School Diploma, Natural Sciences <span class="meta">— "Frang Bardhi" Gymnasium, Mitrovica · GPA 4.88</span></h3>
-          <span class="meta">2021 – 2024</span>
+      <div class="entry">
+        <div class="when">2021 - 2024</div>
+        <div>
+          <h3>Gymnasium "Frang Bardhi"</h3>
+          <p class="sub">Natural Sciences | Mitrovica, Kosovo | GPA: 4.88</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2><i></i>Technical skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt><dd>JavaScript, TypeScript, Java, C#, SQL, R, HTML5, CSS3</dd>
-        <dt>Frameworks</dt><dd>Node.js, Express.js, Next.js, React, React Native, Expo, Tailwind CSS, WordPress</dd>
-        <dt>Data &amp; backend</dt><dd>PostgreSQL, SQLite, Supabase (Auth, Row Level Security), Drizzle ORM, Auth.js, REST APIs, XAMPP</dd>
-        <dt>Tools</dt><dd>Git, GitHub, Vercel, VS Code, RStudio, AutoCAD, Inventor, Cisco Packet Tracer, Photoshop</dd>
-      </dl>
+      <h2>Selected Technical Projects</h2>
+      <div class="entry">
+        <div class="when">2026</div>
+        <div>
+          <h3>Rentigo</h3>
+          <p class="sub">Full-stack car rental platform | <a href="https://rentigo-rose.vercel.app">rentigo-rose.vercel.app</a></p>
+          <ul>
+            <li>JSON API on Node's HTTP module with bookings, inquiries and an admin dashboard; scrypt password hashing and HttpOnly sessions.</li>
+            <li>Migrated from SQLite on Render to serverless PostgreSQL (Neon) on Vercel, with database-backed sessions and atomic bookings.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026</div>
+        <div>
+          <h3>SAGE</h3>
+          <p class="sub">1st Place - Cyber Defense track, EDTH Prishtina 2026 | Team SAGE Rangers (5 members)</p>
+          <ul>
+            <li>Offline AI agents that watch the network of critical infrastructure and flag threats locally; detected 97% of attacks in the demo.</li>
+            <li>Built the Windows detection layer and the API between the agents and the console, with an audit log.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026</div>
+        <div>
+          <h3>Diplomark</h3>
+          <p class="sub">1st Place - Compellio challenge, BlockJump OIC 2026 | Team BlockChainers (4 members) | <a href="https://diplomark.onrender.com">diplomark.onrender.com</a></p>
+          <ul>
+            <li>Diplomas are recorded on the Etherlink blockchain through the Compellio Registry API; anyone scans the QR code and the browser checks the PDF against the chain.</li>
+            <li>Proposed the idea and built the backend core: the Registry client with a write queue and chain read-back, login with sessions and roles, the certificates and issuers API on PostgreSQL, and the demo seed.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026</div>
+        <div>
+          <h3>TrimTime</h3>
+          <p class="sub">Booking app for Studio Burimi, a barbershop in Mitrovica | Solo, in development | <a href="https://github.com/Arianitxhafa/TrimTime">github.com/Arianitxhafa/TrimTime</a></p>
+          <ul>
+            <li>Building it alone with React Native, Expo, TypeScript, Supabase (Postgres, Edge Functions) and the Gemini API.</li>
+            <li>Booking by barber, reminders and an in-app shop for clients; staff calendar, CRM and analytics for the shop.</li>
+            <li>Server-side pricing, double bookings blocked in the database, Row Level Security and an offline cache; AI booking in plain words, style adviser and review replies run in an Edge Function.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026</div>
+        <div>
+          <h3>Faturo</h3>
+          <p class="sub">Multi-tenant invoicing SaaS for freelancers and small businesses | <a href="https://faturo-two.vercel.app">faturo-two.vercel.app</a></p>
+          <ul>
+            <li>Built with Next.js 16, React 19, TypeScript, PostgreSQL (Neon), Drizzle ORM, Auth.js, Zod and Tailwind CSS; deployed on Vercel.</li>
+            <li>Implemented teams with hashed invite links, server-side roles and an activity log, with tenant isolation tested end to end.</li>
+            <li>Added subscription billing behind a provider interface, public invoice links with view tracking, PDF/CSV export, and VAT and totals in integer cents recomputed on the server.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026</div>
+        <div>
+          <h3>CareerPilot</h3>
+          <p class="sub">Job-search tracker with CV matching and an installable app | <a href="https://career-pilot-weld-six.vercel.app">career-pilot-weld-six.vercel.app</a></p>
+          <ul>
+            <li>Built with Next.js 16, React 19, TypeScript, Supabase and Tailwind CSS as an installable PWA.</li>
+            <li>Job import from a link (JobPosting data and the Greenhouse API through an SSRF-guarded server fetch), in-browser CV import and a unit-tested matcher that ranks every job.</li>
+            <li>Kanban board, calendar with .ics export and CSV export; Row Level Security isolates each user's data.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <div class="small">
-      <section>
-        <h2><i></i>Certifications</h2>
-        <ul>
-          <li class="row"><span><b>Java Programming</b></span><span>Cacttus Education · 2024</span></li>
-          <li class="row"><span><b>Web Design</b> (HTML, CSS, WordPress, Photoshop)</span><span>Diakonie · 2024</span></li>
-          <li class="row"><span><b>Future Skills &amp; AI</b>, Leadership</span><span>Coca-Cola HBC × ICK · 2025</span></li>
-          <li class="row"><span><b>ICT &amp; Industry</b> training</span><span>OJQ APRFK Mitrovicë</span></li>
-        </ul>
-      </section>
-      <section>
-        <h2><i></i>Languages</h2>
-        <ul>
-          <li class="row"><span><b>Albanian</b></span><span>Native</span></li>
-          <li class="row"><span><b>English</b></span><span>B2 — Upper intermediate</span></li>
-          <li class="row"><span><b>French</b></span><span>A1 — Beginner</span></li>
-        </ul>
-      </section>
-    </div>
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="kv">
+        <p><b>Programming:</b> JavaScript, TypeScript, Java, C#, SQL, R, HTML5, CSS3</p>
+        <p><b>Web &amp; Mobile:</b> React, Next.js, React Native, Expo, Node.js, Express.js, Tailwind CSS, REST APIs, WordPress</p>
+        <p><b>Databases &amp; Backend:</b> PostgreSQL, SQLite, Supabase (Auth, Row Level Security, Edge Functions), Drizzle ORM, Auth.js, XAMPP</p>
+        <p><b>Tools &amp; Practices:</b> Git, GitHub, Vercel, VS Code, automated tests (Node test runner), RStudio, Cisco Packet Tracer, Photoshop, AutoCAD, Inventor</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Activities &amp; Certifications</h2>
+      <div class="entry">
+        <div class="when">Dec 2026</div>
+        <div>
+          <h3>1st Place - Compellio challenge | BlockJump Open Innovation Challenges 2026</h3>
+          <p class="sub">BlockJump Kosovo x Kutia | Team BlockChainers (4 members)</p>
+          <ul><li>Won with Diplomark, a live system that checks a diploma on the blockchain with one QR scan.</li></ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">20-22 Nov 2026</div>
+        <div>
+          <h3>1st Place - Cyber Defense track | European Defense Tech Hackathon (EDTH) Prishtina</h3>
+          <p class="sub">Team SAGE Rangers (5 members)</p>
+          <ul><li>Won Track 2 and a &euro;2,000 prize with SAGE, offline AI threat detection for critical infrastructure.</li></ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">21-23 May 2026</div>
+        <div>
+          <h3>JunctionX Regional Hackathon - DigiCamp &amp; Digital Skills Festival 2026</h3>
+          <p class="sub">Innovation and Training Park (ITP) Prizren</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">May 2026</div>
+        <div>
+          <h3>1st International Multidisciplinary Students' Conference 2026</h3>
+          <p class="sub">University "Isa Boletini" in Mitrovica | Participant</p>
+        </div>
+      </div>
+      <p class="after"><b>Selected Certifications:</b> Java Programming, Cacttus Education - 2024 | Web Design (HTML, CSS, WordPress, Photoshop), Diakonie - 2024 | Future Skills &amp; AI and Leadership, Coca-Cola HBC x ICK - 2025 | ICT &amp; Industry training, OJQ APRFK Mitrovic&euml;</p>
+      <p class="after"><b class="blue">Languages:</b> Albanian - Native | English - Upper intermediate (B2) | French - Beginner (A1)</p>
+    </section>
   </main>
 </body>
 </html>
