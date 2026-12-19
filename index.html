@@ -8,7 +8,7 @@
   <title>Arianit Xhafa — Software Developer</title>
   <meta name="description" content="Arianit Xhafa — final-year Computer Science & Engineering student building full-stack web products and mobile apps. Open to internships and junior roles." />
   <meta property="og:title" content="Arianit Xhafa — Software Developer" />
-  <meta property="og:description" content="1st place at EDTH Prishtina 2026 (Cyber Defense). Full-stack web and mobile apps: Faturo, CareerPilot, Rentigo and TrimTime for Studio Burimi. Open to internships and junior roles." />
+  <meta property="og:description" content="2× 1st place in 2026: EDTH Prishtina (Cyber Defense) and BlockJump OIC (Compellio challenge). Full-stack web and mobile apps: Faturo, CareerPilot, Rentigo and TrimTime for Studio Burimi. Open to internships and junior roles." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://arianitxhafa.vercel.app/" />
   <meta property="og:image" content="https://arianitxhafa.vercel.app/og.png" />
@@ -70,9 +70,9 @@
       <div class="hero__text">
         <div class="hero__chips" data-reveal>
           <p class="chip"><span class="chip__dot"></span>Open to internships &amp; junior roles</p>
-          <a class="chip chip--award" href="#award-edth" data-open-tab="tab-achievements">
+          <a class="chip chip--award" href="#award-blockjump" data-open-tab="tab-achievements">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Zm0 2H4v1a4 4 0 0 0 4 4m9-5h3v1a4 4 0 0 1-4 4m-4 3v3m-4 4h8l-1-4H9l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-            1st place · EDTH Prishtina 2026
+            2× 1st place · EDTH &amp; BlockJump 2026
           </a>
         </div>
         <h1 class="hero__title" data-reveal>
@@ -220,9 +220,9 @@
         </article>
         <article class="stat card" data-reveal>
           <span class="stat__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Zm0 2H4v1a4 4 0 0 0 4 4m9-5h3v1a4 4 0 0 1-4 4m-4 3v3m-4 4h8l-1-4H9l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-          <b class="stat__num" data-count="3">3</b>
+          <b class="stat__num" data-count="4">4</b>
           <span class="stat__label">Events</span>
-          <span class="stat__sub">2 hackathons · 1 win · conference</span>
+          <span class="stat__sub">3 hackathons · 2 wins · conference</span>
         </article>
         <article class="stat card" data-reveal>
           <span class="stat__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -410,6 +410,36 @@
       <!-- Achievements -->
       <div class="panel" role="tabpanel" id="panel-achievements" aria-labelledby="tab-achievements" hidden>
         <ul class="docs docs--wide">
+          <!-- Featured: 1st place, BlockJump OIC 2026 (Compellio challenge) -->
+          <li class="doc card award" id="award-blockjump">
+            <button class="award__photo" type="button" data-zoom="assets/awards/diplomark.webp" data-caption="Diplomark: the public check shows a certificate as Valid, matched against the chain · diplomark.onrender.com">
+              <img src="assets/awards/diplomark.webp" alt="Diplomark on a laptop and a phone, showing a certificate checked as Valid" width="690" height="460" loading="lazy" />
+              <span class="award__label" aria-hidden="true">
+                <svg class="award__cup" viewBox="0 0 24 24" width="26" height="26"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Zm0 2H4v1a4 4 0 0 0 4 4m9-5h3v1a4 4 0 0 1-4 4m-4 3v3m-4 4h8l-1-4H9l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <b class="award__place">1st</b>
+                <span class="award__track mono">Compellio challenge</span>
+              </span>
+            </button>
+            <div class="doc__body award__body">
+              <p class="doc__meta mono"><span class="pill pill--gold">1st place</span><span class="pill pill--event">Challenge</span> Dec 2026</p>
+              <h4>BlockJump Open Innovation Challenges 2026</h4>
+              <p>
+                Fake diplomas are a real problem in Kosovo, and employers have no quick way to check them. Our answer is
+                <b>Diplomark</b>: a school issues a certificate and it is recorded on the blockchain (Etherlink, through the
+                Compellio Registry API). Anyone scans the QR code and the browser checks the PDF against the chain, so even a
+                single changed byte is caught. Revoked certificates show as revoked, and employers can check many diplomas at once from an Excel file.
+              </p>
+              <ul class="award__facts">
+                <li><b>Live</b> at diplomark.onrender.com, with one-click demo accounts</li>
+                <li><b>My part:</b> I proposed the idea and built the backend core: the Registry client with a write queue and a chain read-back after every write, login with sessions and roles, the certificates and issuers API on Postgres, and the demo seed.</li>
+              </ul>
+              <p class="award__team">Organised by BlockJump Kosovo and Kutia. Team: Gentian Voca, Flutura Hyseni, Tringa Hyseni &amp; me.</p>
+              <div class="project__links">
+                <a class="btn btn--ghost btn--sm" href="https://diplomark.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/VocaDev/blockjump-oic-2026" target="_blank" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </li>
           <!-- Featured: 1st place, EDTH Prishtina 2026 (Track 2 · Cyber Defense) -->
           <li class="doc card award" id="award-edth">
             <button class="award__photo" type="button" data-zoom="assets/awards/edth-winners.webp" data-caption="Team SAGE Rangers with the winner cheque · EDTH Prishtina 2026 · Photo: Zhen Ming Ng">

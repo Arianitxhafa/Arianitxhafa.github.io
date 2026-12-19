@@ -56,6 +56,8 @@
     dl { margin: 0; }
     .row { display: flex; justify-content: space-between; gap: 10px; }
     .row span:last-child { color: var(--muted); }
+    /* print spacing, after the base rules so it wins */
+    @media print { section { margin-top: 10px; } .item { margin-bottom: 6px; } }
   </style>
 </head>
 <body>
@@ -75,7 +77,7 @@
 
     <section>
       <h2><i></i>Profile</h2>
-      <p class="summary">Final-year Computer Science &amp; Engineering student who builds full-stack web and mobile applications end to end — from database schema and API to the interface. Shipped <b>Faturo</b> (multi-tenant invoicing SaaS), <b>Rentigo</b> (car rental platform) and <b>CareerPilot</b> (job-application tracker), and built <b>TrimTime</b> solo — the booking app of a real barbershop. 1st place at <b>EDTH Prishtina 2026</b> (Cyber Defense). Looking for an internship or junior developer role.</p>
+      <p class="summary">Final-year Computer Science &amp; Engineering student who builds full-stack web and mobile applications end to end — from database schema and API to the interface. Shipped <b>Faturo</b> (multi-tenant invoicing SaaS), <b>Rentigo</b> (car rental platform) and <b>CareerPilot</b> (job-application tracker), and built <b>TrimTime</b> solo — the booking app of a real barbershop. Two 1st places in 2026: <b>EDTH Prishtina</b> and <b>BlockJump OIC</b>. Looking for an internship or junior developer role.</p>
     </section>
 
     <section>
@@ -135,6 +137,13 @@
 
     <section>
       <h2><i></i>Awards</h2>
+      <div class="item">
+        <div class="item__head">
+          <h3>1st place, Compellio challenge <span>— BlockJump Open Innovation Challenges, Kosovo · team of 4</span></h3>
+          <span class="meta">Dec 2026</span>
+        </div>
+        <p>Diplomark, diplomas checked on the blockchain with one QR scan (live); my idea; I built the Registry client, auth and API.</p>
+      </div>
       <div class="item">
         <div class="item__head">
           <h3>1st place, Cyber Defense track <span>— European Defense Tech Hackathon, Prishtina · team SAGE Rangers</span></h3>
