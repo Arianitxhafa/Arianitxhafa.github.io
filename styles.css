@@ -542,7 +542,7 @@ html.js:not(.is-loaded) { overflow: hidden; }
 
 /* ── Border light: a bright arc runs around the edge of the main cards ── */
 @property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-.stat::before, .project::before, .music::before {
+.stat::before, .project::before, .music::before, .doc::before {
   content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
   background: conic-gradient(from var(--beam), transparent 0deg 250deg, rgba(94, 155, 255, 0.15) 280deg, #6aa5ff 320deg, #e1ecff 338deg, transparent 355deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
@@ -553,6 +553,8 @@ html.js:not(.is-loaded) { overflow: hidden; }
 .stat:nth-child(3)::before { animation-delay: -3.5s; }
 .stat:nth-child(4)::before { animation-delay: -5.25s; }
 .project:nth-child(even)::before { animation-delay: -3.5s; }
+.doc:nth-child(3n+2)::before { animation-delay: -2.3s; }
+.doc:nth-child(3n)::before { animation-delay: -4.7s; }
 @keyframes beam { to { --beam: 360deg; } }
 
 /* ── Responsive ── */
@@ -735,7 +737,7 @@ body { background: radial-gradient(120vw 80vh at 50% -10%, #0b1636 0%, transpare
   .modal::backdrop, .modal--details::backdrop { background: rgba(2, 4, 14, 0.88); }
   .modal--details .page-bar, .page-bar { background: rgba(4, 7, 20, 0.97); }
   .nebula::before, .nebula::after { animation: none; will-change: auto; inset: 0; }
-  .stat::before, .project::before, .music::before { animation: none; display: none; }
+  .stat::before, .project::before, .music::before, .doc::before { animation: none; display: none; }
   .tech svg, .intro__pic img { filter: none; }
   .js .section__head[data-reveal] .section__title { filter: none; }
 }
@@ -760,7 +762,7 @@ body { background: radial-gradient(120vw 80vh at 50% -10%, #0b1636 0%, transpare
      two screen-and-a-half-sized layers. */
   .nebula { display: none; }
   /* The border light runs only on the cards that are on screen (main.js adds .is-lit). */
-  .stat.is-lit::before, .project.is-lit::before, .music.is-lit::before { display: block; animation: beam 7s linear infinite; }
+  .stat.is-lit::before, .project.is-lit::before, .music.is-lit::before, .doc.is-lit::before { display: block; animation: beam 7s linear infinite; }
 }
 
 /* ── Navbar on phones: clear space between the links, and a backdrop solid enough that the page behind

@@ -587,7 +587,7 @@
     const lightIO = new IntersectionObserver((entries) => {
       for (const e of entries) e.target.classList.toggle('is-lit', e.isIntersecting);
     }, { threshold: 0.5 });
-    document.querySelectorAll('.stat, .project, .music').forEach((el) => lightIO.observe(el));
+    document.querySelectorAll('.stat, .project, .music, .doc').forEach((el) => lightIO.observe(el));
   }
 
   /* ── Spotify: the real player loads by itself when the music section comes into view and is unloaded again
