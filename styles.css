@@ -454,7 +454,7 @@ html:has(.modal[open]) { overflow: hidden; }
 .project:hover .project__shot img { transform: scale(1.04); }
 .project__shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(4, 7, 20, 0.55)); pointer-events: none; }
 .project__shot--phones { display: flex; align-items: flex-end; justify-content: center; gap: 0; padding-top: 22px; background: radial-gradient(70% 90% at 50% 100%, rgba(59, 123, 255, 0.28), transparent 70%), #081022; }
-.ph { width: 27%; height: auto; border-radius: 18px; border: 3px solid #1d1d26; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.9); object-fit: cover; aspect-ratio: 560 / 1133; }
+.ph { width: 27%; height: auto; border-radius: 18px; border: 3px solid #1d1d26; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.9); object-fit: cover; aspect-ratio: 560 / 1212; }
 .ph--l { rotate: -8deg; translate: 18% 12%; }
 .ph--r { rotate: 8deg; translate: -18% 12%; }
 .ph--c { position: relative; z-index: 1; width: 31%; translate: 0 6%; }
